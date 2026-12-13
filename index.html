@@ -74,7 +74,13 @@ card.querySelectorAll('a').forEach(a=>{a.href=p.url;a.setAttribute('aria-label',
 card.querySelectorAll('img').forEach((el,j)=>{el.src=j?p.phone:p.desk;el.alt=p.name+(j?' на телефоне':' на компьютере')});return card}))}
 for(let c of ['Все работы','Автобизнес','Красота','Медицина','Мебель','Образование','Торговля']){
 let b=document.createElement('button');b.textContent=c;b.onclick=()=>{filter(c);b.scrollIntoView({block:'nearest',inline:'nearest'})};nav.append(b)}
-function discuss(){info.innerHTML='<h2>Обсудить проект</h2><p>Дополните сообщение и выберите чат с KOREMO в мессенджере.</p><textarea rows="5" aria-label="Сообщение"></textarea><a class="btn" target="_blank" rel="noopener">Telegram</a> <a class="btn" target="_blank" rel="noopener">WhatsApp</a>';let t=$('textarea');t.value=active?'Здравствуйте! Мне понравился сайт «'+active.name+'». Хочу обсудить похожий проект для своего бизнеса.':'Здравствуйте! Хочу обсудить создание сайта для своего бизнеса.';t.oninput=()=>{let a=info.querySelectorAll('a');a[0].href='https://t.me/share/url?url='+encodeURIComponent(active?.url||location.href.split('#')[0])+'&text='+encodeURIComponent(t.value);a[1].href='https://wa.me/?text='+encodeURIComponent(t.value+(active?' '+active.url:''))};t.oninput();dialog.showModal()}
+function discuss(){
+ info.innerHTML='<h2>Обсудить проект</h2><p>Напишите, какой сайт нужен. Сообщение откроется в Telegram.</p><textarea rows="5" aria-label="Сообщение"></textarea><a class="btn" target="_blank" rel="noopener">Написать в Telegram</a>';
+ let t=info.querySelector('textarea'), a=info.querySelector('a');
+ t.value=active?'Здравствуйте! Мне понравился сайт «'+active.name+'».\nХочу обсудить похожий проект для своего бизнеса.':'Здравствуйте! Хочу обсудить создание сайта для своего бизнеса.';
+ t.oninput=()=>{a.href='https://t.me/aleksandr_kornienko92?text='+encodeURIComponent(t.value+(active?'\n'+active.url:''))};
+ t.oninput();dialog.showModal();
+}
 document.querySelectorAll('.discuss').forEach(b=>b.onclick=discuss);
 document.querySelectorAll('.about').forEach(b=>b.onclick=()=>{info.innerHTML='<h2>KOREMO</h2><p>Мы создаём сайты для локального бизнеса в Сочи. В портфолио можно посмотреть, как работают запись на услуги, подбор автомобиля и каталог товаров.</p><button class="btn">Обсудить проект</button>';info.querySelector('button').onclick=discuss;dialog.showModal()});
 filter('Все работы')
